@@ -1,0 +1,660 @@
+{
+  "what": "M6b study REHEARSAL: loopback mock Gemini server, synthetic key, scripted fixture responses constrained to wire-2. Not model behaviour; no request left 127.0.0.1.",
+  "commit": "727bf92",
+  "command": "python tools/m6b_study.py rehearse --config config/m6b-study.disabled.json --out data/m6b-rehearsal",
+  "wall_seconds": 1138.9,
+  "mock_requests_received": 778,
+  "worlds": {
+    "completed": 36,
+    "failed": 0
+  },
+  "parity_all_matched": true,
+  "offline_reproduces_m5c": {
+    "worlds": 24,
+    "all_equal": true,
+    "rows": [
+      {
+        "block": "e01",
+        "condition": "first-improvement/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e01",
+        "condition": "beam/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e02",
+        "condition": "first-improvement/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e02",
+        "condition": "beam/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e03",
+        "condition": "first-improvement/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e03",
+        "condition": "beam/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e04",
+        "condition": "first-improvement/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e04",
+        "condition": "beam/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e05",
+        "condition": "first-improvement/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e05",
+        "condition": "beam/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e06",
+        "condition": "first-improvement/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e06",
+        "condition": "beam/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e07",
+        "condition": "first-improvement/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e07",
+        "condition": "beam/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e08",
+        "condition": "first-improvement/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e08",
+        "condition": "beam/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e09",
+        "condition": "first-improvement/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e09",
+        "condition": "beam/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e10",
+        "condition": "first-improvement/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e10",
+        "condition": "beam/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e11",
+        "condition": "first-improvement/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e11",
+        "condition": "beam/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e12",
+        "condition": "first-improvement/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      },
+      {
+        "block": "e12",
+        "condition": "beam/fixed",
+        "config_hash_equal": true,
+        "initial_physical_state_equal": true,
+        "final_pick_equal": true
+      }
+    ]
+  },
+  "model_worlds": [
+    {
+      "block": "e01",
+      "wall_seconds": 48.85,
+      "researchers_designated": 5,
+      "decisions_by_mode": {
+        "model-proposal": 54,
+        "offline-policy": 145,
+        "model-intent-execution": 97
+      },
+      "requests": 54,
+      "repairs": 0,
+      "parse_errors": 0,
+      "max_requests_one_agent": 11,
+      "input_bytes": {
+        "count": 54,
+        "max": 31936,
+        "median": 26669,
+        "sum": 1328264
+      },
+      "model_actions": {
+        "accepted": 130,
+        "rejected": 21
+      },
+      "reexecution": {
+        "checked": 151,
+        "matched": 151,
+        "mismatch_count": 0,
+        "all_matched": true
+      },
+      "reducer_model_reconciled": true,
+      "degraded": false
+    },
+    {
+      "block": "e02",
+      "wall_seconds": 48.96,
+      "researchers_designated": 6,
+      "decisions_by_mode": {
+        "model-proposal": 66,
+        "offline-policy": 198,
+        "model-intent-execution": 96
+      },
+      "requests": 66,
+      "repairs": 0,
+      "parse_errors": 0,
+      "max_requests_one_agent": 11,
+      "input_bytes": {
+        "count": 66,
+        "max": 31995,
+        "median": 29149,
+        "sum": 1633314
+      },
+      "model_actions": {
+        "accepted": 142,
+        "rejected": 20
+      },
+      "reexecution": {
+        "checked": 162,
+        "matched": 162,
+        "mismatch_count": 0,
+        "all_matched": true
+      },
+      "reducer_model_reconciled": true,
+      "degraded": false
+    },
+    {
+      "block": "e03",
+      "wall_seconds": 55.85,
+      "researchers_designated": 6,
+      "decisions_by_mode": {
+        "model-proposal": 62,
+        "offline-policy": 179,
+        "model-intent-execution": 96
+      },
+      "requests": 62,
+      "repairs": 0,
+      "parse_errors": 0,
+      "max_requests_one_agent": 12,
+      "input_bytes": {
+        "count": 62,
+        "max": 31941,
+        "median": 29464,
+        "sum": 1559442
+      },
+      "model_actions": {
+        "accepted": 132,
+        "rejected": 26
+      },
+      "reexecution": {
+        "checked": 158,
+        "matched": 158,
+        "mismatch_count": 0,
+        "all_matched": true
+      },
+      "reducer_model_reconciled": true,
+      "degraded": false
+    },
+    {
+      "block": "e04",
+      "wall_seconds": 52.41,
+      "researchers_designated": 6,
+      "decisions_by_mode": {
+        "model-proposal": 65,
+        "offline-policy": 199,
+        "model-intent-execution": 96
+      },
+      "requests": 65,
+      "repairs": 0,
+      "parse_errors": 0,
+      "max_requests_one_agent": 11,
+      "input_bytes": {
+        "count": 65,
+        "max": 31997,
+        "median": 28885,
+        "sum": 1628444
+      },
+      "model_actions": {
+        "accepted": 142,
+        "rejected": 19
+      },
+      "reexecution": {
+        "checked": 161,
+        "matched": 161,
+        "mismatch_count": 0,
+        "all_matched": true
+      },
+      "reducer_model_reconciled": true,
+      "degraded": false
+    },
+    {
+      "block": "e05",
+      "wall_seconds": 60.73,
+      "researchers_designated": 6,
+      "decisions_by_mode": {
+        "model-proposal": 67,
+        "offline-policy": 183,
+        "model-intent-execution": 110
+      },
+      "requests": 67,
+      "repairs": 0,
+      "parse_errors": 0,
+      "max_requests_one_agent": 12,
+      "input_bytes": {
+        "count": 67,
+        "max": 31993,
+        "median": 29249,
+        "sum": 1706126
+      },
+      "model_actions": {
+        "accepted": 146,
+        "rejected": 31
+      },
+      "reexecution": {
+        "checked": 177,
+        "matched": 177,
+        "mismatch_count": 0,
+        "all_matched": true
+      },
+      "reducer_model_reconciled": true,
+      "degraded": false
+    },
+    {
+      "block": "e06",
+      "wall_seconds": 57.58,
+      "researchers_designated": 6,
+      "decisions_by_mode": {
+        "model-proposal": 65,
+        "offline-policy": 194,
+        "model-intent-execution": 101
+      },
+      "requests": 65,
+      "repairs": 0,
+      "parse_errors": 0,
+      "max_requests_one_agent": 11,
+      "input_bytes": {
+        "count": 65,
+        "max": 31953,
+        "median": 29107,
+        "sum": 1632485
+      },
+      "model_actions": {
+        "accepted": 143,
+        "rejected": 23
+      },
+      "reexecution": {
+        "checked": 166,
+        "matched": 166,
+        "mismatch_count": 0,
+        "all_matched": true
+      },
+      "reducer_model_reconciled": true,
+      "degraded": false
+    },
+    {
+      "block": "e07",
+      "wall_seconds": 52.52,
+      "researchers_designated": 6,
+      "decisions_by_mode": {
+        "model-proposal": 67,
+        "offline-policy": 193,
+        "model-intent-execution": 100
+      },
+      "requests": 67,
+      "repairs": 0,
+      "parse_errors": 0,
+      "max_requests_one_agent": 12,
+      "input_bytes": {
+        "count": 67,
+        "max": 31943,
+        "median": 29573,
+        "sum": 1704994
+      },
+      "model_actions": {
+        "accepted": 140,
+        "rejected": 27
+      },
+      "reexecution": {
+        "checked": 167,
+        "matched": 167,
+        "mismatch_count": 0,
+        "all_matched": true
+      },
+      "reducer_model_reconciled": true,
+      "degraded": false
+    },
+    {
+      "block": "e08",
+      "wall_seconds": 51.37,
+      "researchers_designated": 6,
+      "decisions_by_mode": {
+        "model-proposal": 65,
+        "offline-policy": 191,
+        "model-intent-execution": 104
+      },
+      "requests": 65,
+      "repairs": 0,
+      "parse_errors": 0,
+      "max_requests_one_agent": 11,
+      "input_bytes": {
+        "count": 65,
+        "max": 31920,
+        "median": 28317,
+        "sum": 1615781
+      },
+      "model_actions": {
+        "accepted": 148,
+        "rejected": 21
+      },
+      "reexecution": {
+        "checked": 169,
+        "matched": 169,
+        "mismatch_count": 0,
+        "all_matched": true
+      },
+      "reducer_model_reconciled": true,
+      "degraded": false
+    },
+    {
+      "block": "e09",
+      "wall_seconds": 57.35,
+      "researchers_designated": 6,
+      "decisions_by_mode": {
+        "model-proposal": 67,
+        "offline-policy": 211,
+        "model-intent-execution": 82
+      },
+      "requests": 67,
+      "repairs": 0,
+      "parse_errors": 0,
+      "max_requests_one_agent": 12,
+      "input_bytes": {
+        "count": 67,
+        "max": 31992,
+        "median": 29654,
+        "sum": 1725506
+      },
+      "model_actions": {
+        "accepted": 127,
+        "rejected": 22
+      },
+      "reexecution": {
+        "checked": 149,
+        "matched": 149,
+        "mismatch_count": 0,
+        "all_matched": true
+      },
+      "reducer_model_reconciled": true,
+      "degraded": false
+    },
+    {
+      "block": "e10",
+      "wall_seconds": 56.0,
+      "researchers_designated": 6,
+      "decisions_by_mode": {
+        "model-proposal": 67,
+        "offline-policy": 220,
+        "model-intent-execution": 73
+      },
+      "requests": 67,
+      "repairs": 0,
+      "parse_errors": 0,
+      "max_requests_one_agent": 12,
+      "input_bytes": {
+        "count": 67,
+        "max": 31929,
+        "median": 29520,
+        "sum": 1710615
+      },
+      "model_actions": {
+        "accepted": 123,
+        "rejected": 17
+      },
+      "reexecution": {
+        "checked": 140,
+        "matched": 140,
+        "mismatch_count": 0,
+        "all_matched": true
+      },
+      "reducer_model_reconciled": true,
+      "degraded": false
+    },
+    {
+      "block": "e11",
+      "wall_seconds": 53.35,
+      "researchers_designated": 6,
+      "decisions_by_mode": {
+        "model-proposal": 67,
+        "offline-policy": 228,
+        "model-intent-execution": 65
+      },
+      "requests": 67,
+      "repairs": 0,
+      "parse_errors": 0,
+      "max_requests_one_agent": 12,
+      "input_bytes": {
+        "count": 67,
+        "max": 31962,
+        "median": 29684,
+        "sum": 1740528
+      },
+      "model_actions": {
+        "accepted": 120,
+        "rejected": 12
+      },
+      "reexecution": {
+        "checked": 132,
+        "matched": 132,
+        "mismatch_count": 0,
+        "all_matched": true
+      },
+      "reducer_model_reconciled": true,
+      "degraded": false
+    },
+    {
+      "block": "e12",
+      "wall_seconds": 54.01,
+      "researchers_designated": 6,
+      "decisions_by_mode": {
+        "model-proposal": 66,
+        "offline-policy": 177,
+        "model-intent-execution": 117
+      },
+      "requests": 66,
+      "repairs": 0,
+      "parse_errors": 0,
+      "max_requests_one_agent": 11,
+      "input_bytes": {
+        "count": 66,
+        "max": 31973,
+        "median": 29522,
+        "sum": 1684594
+      },
+      "model_actions": {
+        "accepted": 158,
+        "rejected": 25
+      },
+      "reexecution": {
+        "checked": 183,
+        "matched": 183,
+        "mismatch_count": 0,
+        "all_matched": true
+      },
+      "reducer_model_reconciled": true,
+      "degraded": false
+    }
+  ],
+  "sealed": "scored on a THROWAWAY rehearsal set drawn in data/ (not sealed-5; sealed-5 is drawn at freeze). Rehearsal scores are not reported because scripted responses say nothing about a model.",
+  "template_plan": {
+    "model": "gemini-3.5-flash-lite",
+    "profile_hash": "04a180ef6a50008947d34a7e8a69ca7540582a5c2fc80e4735d5488cc0d29d21",
+    "config_hash": "11a7a9402052dbad11cf466b330d5db7fd63200d36af6750d56033fbd0cd50eb",
+    "blocks": [
+      "e01",
+      "e02",
+      "e03",
+      "e04",
+      "e05",
+      "e06",
+      "e07",
+      "e08",
+      "e09",
+      "e10",
+      "e11",
+      "e12"
+    ],
+    "conditions": [
+      "first-improvement/fixed",
+      "beam/fixed",
+      "model/fixed"
+    ],
+    "model_condition": "model/fixed",
+    "underlay_policy": "first-improvement",
+    "designated_agents": "role:researcher",
+    "researchers_if_none_die": [
+      "a00",
+      "a04",
+      "a08",
+      "a12",
+      "a16",
+      "a20"
+    ],
+    "scheduler": {
+      "min_interval": 5,
+      "max_interval": 20,
+      "max_calls_per_tick": 1
+    },
+    "repair_limit": 1,
+    "per_world_worst_case": {
+      "requests": 144,
+      "input_tokens_reserved": 4608000,
+      "output_tokens_reserved": 147456,
+      "dispatch_wall_seconds_min": 2160
+    },
+    "study_worst_case": {
+      "requests": 1728,
+      "input_tokens_reserved": 55296000,
+      "output_tokens_reserved": 1769472,
+      "dispatch_wall_seconds_min": 25920
+    },
+    "study_request_ceiling": null,
+    "checks": {
+      "agents_are_the_researchers": true,
+      "run_budget_covers_worst_case": true,
+      "agent_budget_covers_worst_case": true,
+      "max_input_bytes_covers_rehearsed_prompts": true,
+      "run_deadline_covers_pacing": true,
+      "study_ceiling_set": false,
+      "study_ceiling_covers_all_worlds": false,
+      "official_origin": true,
+      "wire_2": true,
+      "free_tier_only": true
+    },
+    "missing": [
+      "decision: blocks_confirmed",
+      "decision: request_ceiling_and_quota",
+      "decision: prompt_size_cap_accepted",
+      "decision: model_cannot_write_programs_accepted",
+      "decision: hybrid_underlay_accepted",
+      "decision: transcript_publication",
+      "operator confirmation: free_tier_billing_disabled",
+      "operator confirmation: model_available",
+      "operator confirmation: quota_sufficient",
+      "operator confirmation: simulation_data_only",
+      "operator confirmation: confirmed_by",
+      "operator confirmation: confirmed_on",
+      "profile.live_authorized",
+      "authorization: authorized_by",
+      "authorization: authorized_on",
+      "authorization: profile_hash",
+      "check: study_ceiling_set",
+      "check: study_ceiling_covers_all_worlds"
+    ],
+    "ready_to_freeze": false
+  }
+}

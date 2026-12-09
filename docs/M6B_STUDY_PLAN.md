@@ -46,7 +46,21 @@ The checklist's operator confirmations still apply: free tier with billing disab
 
 ## 5. Rehearsal (loopback mock, scripted responses)
 
-REHEARSAL_RESULTS
+`python tools/m6b_study.py rehearse --config config/m6b-study.disabled.json --out data/m6b-rehearsal`, using the template profile with the mock's base URL and no pacing. The sanitized record is in [`evidence/m6b-prep/rehearsal.json`](../evidence/m6b-prep/rehearsal.json).
+
+| | Result |
+|---|---|
+| Worlds | 36 of 36 completed (12 blocks × 3 conditions), in 19 minutes; matched initial physical state in every block |
+| Offline conditions | All 24 re-run offline worlds reproduce the published M5c worlds exactly (configuration hash, initial physical state, final pick), so the current engine can be paired with M5c |
+| Model requests | 778 in total; 54 to 67 per world (worst-case bound 144); at most 12 from one researcher (bound 24); 0 repairs, 0 parse errors |
+| Prompt size | Maximum 31,997 bytes, at the 32,000 cap, because the oldest memories are truncated first; median 26.7 to 29.7 KB per world; 1.3 to 1.7 MB of prompt per world. Essential content always fit. |
+| Researcher decisions | 778 model proposals · 1,137 standing-choice executions · 2,318 underlay (offline) · **0 fallbacks**; 0 degraded worlds |
+| Designation | 6 researchers in 11 worlds and 5 in one, where a researcher died before its cohort ended; role designation followed every successor, and no non-researcher made a model decision |
+| Re-execution and reconciliation | Every model decision re-executed without network; reducer reconciled with the ledger in all 12 model worlds |
+
+**What this does not show:** anything about a real model. The scripted responses follow a fixed rule: eat, gather, walk to ore, then use the newest held workflow or produce. With them, the model condition did worse than `first-improvement/fixed` on all three endpoints. That is a property of the script, and those scores are deliberately not reported as results.
+
+**Live sizing from these numbers.** For a real model, expect about 60 to 70 requests per world (more if it triggers repairs or rejections, up to 144). At 15 s pacing, that is at least 15 to 18 minutes of dispatch per world, or 3 to 4 hours for 12 blocks. At roughly 4 bytes per token, it is about 0.4 million input tokens per world and 5 million for the study, an estimate because real tokenization differs. The request ceilings still have to be set from the worst case (144 per world) so that no budget stop degrades a world.
 
 ## 6. Commands
 
