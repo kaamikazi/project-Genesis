@@ -7,6 +7,10 @@ Engine `0.6.2` · rules `phase-world-5.2` (unchanged) · prompt `genesis-prompt-
 - **Setup:** [GEMINI_SETUP](GEMINI_SETUP.md), [LIVE_RUN_CHECKLIST](LIVE_RUN_CHECKLIST.md)
 - **Previous status:** [v0.6.1](history/IMPLEMENTATION_STATUS-v0.6.1.md), [v0.6.0](history/IMPLEMENTATION_STATUS-v0.6.0.md), [v0.5.2](history/IMPLEMENTATION_STATUS-v0.5.2.md) and earlier in [history](history/)
 
+## After v0.6.2: M6b study prepared (no live calls)
+
+The paired-manifest model study is prepared and rehearsed offline; see [M6B_STUDY_PLAN](M6B_STUDY_PLAN.md). New: `genesis/experiments6b.py` (three conditions on the M5c evaluation blocks), `tools/m6b_study.py` (`plan`, `rehearse`, `freeze`, `live`, `score`), the disabled template `config/m6b-study.disabled.json`, and `tests/test_m6b_prep.py`. One runtime change: a model profile may designate agents by role (`"agents": ["role:researcher"]`), because cohort successor ids shift when an agent dies. Profiles that list ids, and their hashes, are unchanged. The sealed-5 final cases are not drawn yet; they are drawn at freeze, after the owner's decisions.
+
 ## Four separate claims
 
 | Claim | Status |

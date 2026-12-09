@@ -54,6 +54,7 @@ Using scripted fixtures through the real adapter and a loopback mock server: val
 | [IMPLEMENTATION_STATUS](docs/IMPLEMENTATION_STATUS.md) | What works, measurements, gaps |
 | [METRICS](docs/METRICS.md) | The versioned metric dictionary |
 | [M6_HANDOFF](docs/M6_HANDOFF.md) | The M6 plan as handed off (steps 1–7 now done) |
+| [M6B_STUDY_PLAN](docs/M6B_STUDY_PLAN.md) | The paired-manifest model study: design, prep findings, owner decisions, commands (prepared, not run) |
 | [LIVE_RUN_CHECKLIST](docs/LIVE_RUN_CHECKLIST.md) | Decisions and steps required before any live model call |
 | [GEMINI_SETUP](docs/GEMINI_SETUP.md) | The Gemini adapter, Windows key setup and the bounded smoke-run commands |
 | [ROADMAP](docs/ROADMAP.md) | Milestones and their dependencies |

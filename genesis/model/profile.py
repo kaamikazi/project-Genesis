@@ -21,6 +21,8 @@ GEMINI_ORIGIN = "https://generativelanguage.googleapis.com"
 OLLAMA_ONLY = ("keep_alive", "think")
 GEMINI_ONLY = ("provider", "thinking_level", "request_logging", "wire_schema")
 NOT_REQUEST_CONTENT = ("base_url", "min_dispatch_interval_s")
+ROLE_PREFIX = "role:"                 # an `agents` entry "role:researcher" designates every agent with that role (v0.6.3)
+DESIGNATABLE_ROLES = ("researcher", "producer")
 
 
 class Ceilings(BaseModel):
@@ -123,6 +125,13 @@ class ModelProfile(BaseModel):
     operator_confirmations: OperatorConfirmations | None = None
 
     @model_validator(mode="after")
+    def _designation(self) -> "ModelProfile":
+        bad = [a for a in self.agents if a.startswith(ROLE_PREFIX) and a[len(ROLE_PREFIX):] not in DESIGNATABLE_ROLES]
+        if bad:
+            raise ValueError(f"unknown role designation {bad}; allowed: {[ROLE_PREFIX + r for r in DESIGNATABLE_ROLES]}")
+        return self
+
+    @model_validator(mode="after")
     def _rules(self) -> "ModelProfile":
         if self.paid and (self.pricing is None or self.run_budget.cost_micros is None or self.agent_budget.cost_micros is None):
             raise ValueError("strict paid mode needs configured prices and cost ceilings (fail closed)")
@@ -136,6 +145,14 @@ class ModelProfile(BaseModel):
             if self.paid:
                 raise ValueError("paid Gemini service is not enabled in this milestone (free tier only)")
         return self
+
+
+def designated(profile: ModelProfile, state: JSON) -> list[str]:
+    """The model-backed agents in this world state: listed ids plus, for each "role:<role>" entry, every agent that has
+    that role (successors included, whatever ids the lifecycle gives them). Roles never change during a run."""
+    roles = {a[len(ROLE_PREFIX):] for a in profile.agents if a.startswith(ROLE_PREFIX)}
+    ids = {a for a in profile.agents if not a.startswith(ROLE_PREFIX)}
+    return sorted(ids | {aid for aid, a in state["agents"].items() if a.get("role") in roles})
 
 
 def config_hash(profile: ModelProfile) -> str:

@@ -3,6 +3,7 @@
 Performed for Gemini on 2026-10-17 (two smoke runs; see [IMPLEMENTATION_STATUS](IMPLEMENTATION_STATUS.md)). Complete it again, and get the owner's explicit authorization, before every further live run.
 
 - **Gemini (selected route, v0.6.1):** template [`config/gemini-smoke.disabled.json`](../config/gemini-smoke.disabled.json), setup and the exact commands in [GEMINI_SETUP](GEMINI_SETUP.md). Section 0 below applies in addition to sections 1–4.
+- **M6b paired-manifest study:** template [`config/m6b-study.disabled.json`](../config/m6b-study.disabled.json), plan and commands in [M6B_STUDY_PLAN](M6B_STUDY_PLAN.md). Its `plan` mode lists every open item below.
 - **Ollama:** template [`config/live-run.disabled.json`](../config/live-run.disabled.json).
 
 Both templates refuse to run as shipped (verified in `evidence/v0.6.0/live-disabled.json` and `evidence/v0.6.1/guards.json`).

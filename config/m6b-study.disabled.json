@@ -1,0 +1,57 @@
+{
+  "_comment": "DISABLED M6b paired-manifest study template. Nothing here has been run against Google. Copy it to data/ (git-ignored), fill every 'decisions' entry, the operator confirmations and the authorization, set live_authorized and min_dispatch_interval_s from your project's actual quota, then follow docs/M6B_STUDY_PLAN.md. No key belongs in this file: the key is read from GEMINI_API_KEY at dispatch time.",
+  "study": {
+    "world_manifest": "evidence/v0.5.2/manifest/world-manifest.json",
+    "blocks": "evaluation",
+    "study_request_ceiling": null,
+    "study_deadline_s": null,
+    "rehearsed_max_input_bytes": 32000
+  },
+  "decisions": {
+    "blocks_confirmed": "TBD",
+    "request_ceiling_and_quota": "TBD",
+    "prompt_size_cap_accepted": "TBD",
+    "model_cannot_write_programs_accepted": "TBD",
+    "hybrid_underlay_accepted": "TBD",
+    "transcript_publication": "TBD"
+  },
+  "profile": {
+    "mode": "live",
+    "agents": ["role:researcher"],
+    "endpoint_label": "Gemini Developer API via Google AI Studio, free tier UNCONFIRMED",
+    "adapter": {
+      "provider": "gemini",
+      "base_url": "https://generativelanguage.googleapis.com",
+      "model": "gemini-3.5-flash-lite",
+      "structured_outputs": true,
+      "temperature": 0.0,
+      "max_output_tokens": 1024,
+      "max_input_bytes": 32000,
+      "max_response_bytes": 262144,
+      "max_output_bytes": 2048,
+      "deadline_ms": 20000,
+      "thinking_level": "minimal",
+      "request_logging": false,
+      "wire_schema": "genesis-gemini-wire-2",
+      "min_dispatch_interval_s": 15.0
+    },
+    "scheduler": {"min_interval": 5, "max_interval": 20, "max_calls_per_tick": 1},
+    "run_budget": {"requests": 144, "input_tokens": 4608000, "output_tokens": 147456, "controller_time_ms": 2880000},
+    "agent_budget": {"requests": 24, "input_tokens": 768000, "output_tokens": 24576, "controller_time_ms": 480000},
+    "concurrency": 1,
+    "repair_limit": 1,
+    "paid": false,
+    "live_authorized": false,
+    "lease_grace_ms": 5000,
+    "run_deadline_s": 7200,
+    "operator_confirmations": {
+      "free_tier_billing_disabled": false,
+      "model_available": false,
+      "quota_sufficient": false,
+      "simulation_data_only": false,
+      "confirmed_by": "",
+      "confirmed_on": ""
+    }
+  },
+  "authorization": {"authorized_by": "", "authorized_on": "", "profile_hash": ""}
+}

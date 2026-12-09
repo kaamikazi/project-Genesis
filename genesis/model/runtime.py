@@ -28,7 +28,7 @@ from ..models import JSON, digest
 from ..world import LocalObservations
 from . import ACTION_SCHEMA_VERSION, PROMPT_VERSION
 from . import adapter, budget, gemini, ledger, scheduler
-from .profile import ModelProfile, config_hash
+from .profile import ModelProfile, config_hash, designated
 from .prompt import build_messages
 from .schema import ParseError, parse_proposal
 from .transport import CredentialMissing, NotDelivered, OutcomeUnknown, Transport  # noqa: F401 (CredentialMissing re-exported)
@@ -149,7 +149,7 @@ class ModelRuntime:
         prepared: dict[str, Prepared] = {}
         calls_this_tick = 0
         obs_builder = LocalObservations()
-        for aid in sorted(self.profile.agents):
+        for aid in designated(self.profile, state):
             agent = state["agents"].get(aid)
             if agent is None or agent["status"] != "active":
                 continue

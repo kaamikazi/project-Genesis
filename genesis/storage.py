@@ -278,7 +278,8 @@ class Store:
                 if digest(before) != prepared_hash:
                     raise ValueError("world changed during model preparation; prepared decisions were not applied")
                 from .model.controller import ModelController
-                controller = ModelController(controller, prepared, profile.agents)
+                from .model.profile import designated
+                controller = ModelController(controller, prepared, designated(profile, before))
             after, events, decisions = advance(before, controller, overrides, prior_ids)
             engine_ms = (time.perf_counter()-engine_start)*1000
             prev = db.execute("SELECT record_hash FROM ticks WHERE run_id=? ORDER BY tick DESC LIMIT 1", (run_id,)).fetchone()

@@ -12,7 +12,7 @@ from ..models import JSON
 from . import budget
 from . import ledger as model_ledger
 from . import adapter, gemini
-from .profile import public_view
+from .profile import designated, public_view
 from .runtime import run_halt, scrub
 
 
@@ -23,6 +23,7 @@ def summary(store, run_id: str, recent_ticks: int = 60) -> JSON | None:
     with store.connection() as db:
         rows = model_ledger.rows(db, run_id)
         records = [json.loads(r[0]) for r in db.execute("SELECT record FROM ticks WHERE run_id=? ORDER BY tick DESC LIMIT ?", (run_id, recent_ticks))]
+    agents = designated(profile, store.load(run_id))
     latest: dict[str, JSON] = {}
     mode_counts: Counter = Counter()
     rejected_model_actions = 0
@@ -30,7 +31,7 @@ def summary(store, run_id: str, recent_ticks: int = 60) -> JSON | None:
         rejected_ids = {e["id"] for e in record["events"] if e.get("type") == "action_rejected" and e.get("id")}
         for d in record["decisions"]:
             agent = d["action"]["agent"]
-            if agent in profile.agents:
+            if agent in agents:
                 mode_counts[d["controller"]] += 1
                 latest[agent] = {"tick": record["tick"], "mode": d["controller"], "reason": (d.get("model") or {}).get("reason"),
                                  "action": d["action"]["kind"], "accepted": d["action"]["id"] not in rejected_ids,
@@ -39,7 +40,7 @@ def summary(store, run_id: str, recent_ticks: int = 60) -> JSON | None:
                     rejected_model_actions += 1
     lat = [r["latency_ms"] for r in rows if r.get("latency_ms") is not None]
     per_agent = {a: {"remaining": budget.remaining(profile.agent_budget, [r for r in rows if r["agent"] == a]),
-                     "totals": budget.totals([r for r in rows if r["agent"] == a]), "latest": latest.get(a)} for a in profile.agents}
+                     "totals": budget.totals([r for r in rows if r["agent"] == a]), "latest": latest.get(a)} for a in agents}
     return {"profile": public_view(profile), "capabilities": (gemini if profile.adapter.provider == "gemini" else adapter).capabilities(profile.adapter.model_dump()), "paused": store.model_paused(run_id),
             "provider": profile.adapter.provider, "requested_model": profile.adapter.model,
             "halt": run_halt(profile, rows, time.time()),
