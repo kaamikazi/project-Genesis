@@ -26,9 +26,14 @@ Each milestone depends on the ones above it. Statuses: **done** (implemented and
 
 Milestone IDs were renumbered at v0.5.0 so that M5 is the release that shipped; the LLM controller moved from M5 to M6 and later items shifted by one.
 
-## Immediate next step: decide the first model study
+## Immediate next step: the first model study, free and local
 
-The Gemini path now works live (v0.6.2). The first run found and fixed a wire-schema defect; the second was clean, with 8 of 8 responses valid. The next step from the M6 handoff is to run the model controller as one fixed condition on the M5c paired manifests with a fresh sealed-final commitment. That needs far more than 10 requests, so it needs your explicit request budget, the free-tier quota to support it, and a decision on how many worlds and inhabitants to use. No further live calls happen until then.
+v0.6.3 added a free route: models already installed in the owner's local Ollama (`qwen3:4b`, `qwen3:8b`) run through the same guarded path, with nothing leaving the machine. The next step is a pilot of the M6 study plan, run locally:
+- the model controller as one fixed condition beside first-improvement and repaired beam;
+- on a few M5c paired worlds, with a researcher and a worker model-backed;
+- scored on a fresh sealed-final commitment.
+
+Gemini stays an optional comparison within the free-tier quota. Before the pilot, two small fixes would help: a length limit for explanations (repairs), and a typed way for researchers to propose programs.
 
 ## Separate proposal: evidence storage
 
