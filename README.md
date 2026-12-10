@@ -4,6 +4,8 @@
 
 GENESIS runs fully offline on a laptop. It needs no API key, GPU or cloud service; live model calls are disabled by default. Every reported number is recomputed from immutable events by an independent reducer.
 
+> **v0.6.4**: model-backed **researchers can now propose programs** through a typed schema, and the local route is fixed. Ollama's default context window had been silently cutting prompts (the v0.6.3 run is corrected); GENESIS now sets the window and refuses to act on cut prompts. The latest free local run (`qwen3:4b`, researcher plus producer, 40 ticks) had 0 parse errors and 0 fallbacks, with 9 of 16 model actions accepted. The small model plays weakly and has not yet proposed a program live. See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md).
+>
 > **v0.6.3**: a **free local route**. GENESIS now runs a model on your own machine through Ollama with the typed schema, plus a resource-aware prompt (`genesis-prompt-2`) and suspension of repairs that keep failing. A 40-tick run with `qwen3:4b` cost nothing and sent nothing anywhere: 11 requests, valid actions with parameters, 6 accepted and 2 rejected by the engine. See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md).
 >
 > **v0.6.2 (M6b smoke)**: the Gemini path has now run **live**. Two bounded smoke runs on 2026-10-17 (`gemini-3.5-flash-lite`, free tier, one inhabitant, 40 ticks) used 18 requests. Run 1 exposed a wire-schema defect (every action parameter came back empty), fixed in v0.6.2. In run 2 all 8 responses were valid on the first attempt: 8 model actions accepted and 4 rejected by the engine for lack of resources, ledger reconciled, re-execution 12 of 12. That is an engineering test, not evidence of intelligent play. Evidence is summary and hashes only ([evidence/v0.6.2](evidence/v0.6.2/README.md)).
@@ -74,6 +76,6 @@ tests/        invariant, lifecycle, storage, reducer, optimisation, persistence 
 tools/        evidence generation per release, calibration, diagnosis, restart verification, CPU benchmark, audits
 scenarios/    sample world configurations
 config/       disabled live-run templates for Ollama and Gemini (no credentials)
-evidence/     v0.6.3/ (current: local Ollama run summary), v0.6.2/ (live Gemini smoke summaries), v0.6.1/ (Gemini mock verification), v0.6.0/, v0.5.2/ (manifest, preflight, calibration, protocol, primary, ablation, sealed-4), v0.5.1/, v0.5.0/, v0.4.0/, v0.3.0/, superseded/v0.2.0/
+evidence/     v0.6.4/ (current: local Ollama runs 2-4), v0.6.3/ (local run 1, corrected), v0.6.2/ (live Gemini smoke summaries), v0.6.1/ (Gemini mock verification), v0.6.0/, v0.5.2/ (manifest, preflight, calibration, protocol, primary, ablation, sealed-4), v0.5.1/, v0.5.0/, v0.4.0/, v0.3.0/, superseded/v0.2.0/
 docs/         the documents above
 ```

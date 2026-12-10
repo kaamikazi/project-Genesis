@@ -1,0 +1,428 @@
+{
+  "label": "local Ollama run 4 (qwen3:4b on the owner's laptop, engine 0.6.4 commit e97e34d, typed-2 with explicitly empty params, context_tokens 12288); nothing left the machine",
+  "publication": "summary + hashes only (owner's choice); prompts, responses and keys are not included",
+  "engine_version_of_run": "0.6.4",
+  "model_profile_hash": "af4851427af29456c4fb62ddf0093b7e78fa72289aa125ef0d478b3dabad1000",
+  "model_config_hash": "9822253840792a3440ea59caf6dc9188f581a80822ccb834a5f96ebf06fdaaab",
+  "final_state_hash": "7a50f04f26480b2d2eed28ca2760fd52fcf2e884922e1c3eb4cdd603760c5ed9",
+  "report": {
+    "run_id": "9aa8667c67e4",
+    "profile_hash": "af4851427af29456c4fb62ddf0093b7e78fa72289aa125ef0d478b3dabad1000",
+    "config_hash": "9822253840792a3440ea59caf6dc9188f581a80822ccb834a5f96ebf06fdaaab",
+    "source": "live",
+    "ticks_committed": 40,
+    "stopped_early": null,
+    "decisions_by_mode": {
+      "model-proposal": 16,
+      "offline-policy": 64
+    },
+    "model_actions": {
+      "accepted": 9,
+      "rejected": 7,
+      "rejections": {
+        "site is out of reach": 1,
+        "movement must be one adjacent tile": 4,
+        "test needs your own proposal or a workflow you hold": 2
+      }
+    },
+    "fallbacks": [],
+    "requests": {
+      "total_rows": 16,
+      "by_status": {
+        "consumed": 16
+      },
+      "repairs": 0,
+      "parse_or_content_errors": 0,
+      "finish_reasons": {
+        "stop": 16
+      },
+      "quota_events": 0,
+      "reservation_exceeded": 0,
+      "returned_models": [
+        "qwen3:4b"
+      ]
+    },
+    "usage": {
+      "committed": {
+        "requests": 16,
+        "input_tokens": 107426,
+        "output_tokens": 642,
+        "controller_time_ms": 276567,
+        "cost_micros": 0
+      },
+      "pending": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "controller_time_ms": 0,
+        "cost_micros": 0
+      },
+      "uncertain": {
+        "requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "controller_time_ms": 0,
+        "cost_micros": 0
+      },
+      "thinking_tokens": 0,
+      "rows_charged_at_reservation": 0
+    },
+    "latency_ms": {
+      "count": 16,
+      "median": 14916.1,
+      "max": 38760.49
+    },
+    "reducer_model_reconciled": true,
+    "holdings_reconcile": true,
+    "reexecution": {
+      "checked": 16,
+      "matched": 16,
+      "mismatch_count": 0,
+      "all_matched": true
+    },
+    "note": "40 ticks are an engineering test, not evidence of intelligent behaviour.",
+    "wall_seconds": 283.1
+  },
+  "requests": [
+    {
+      "tick": 0,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "gather",
+      "param_names": [
+        "site"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 1699,
+      "output_tokens": 33,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 8237.96,
+      "prompt_sha256": "4dd3d485e1b028f7a24e6f65ff1771df519a27b5f1622373abdf4ba9153c261f",
+      "response_sha256": "1aab0a38c2501b9b0f39bca128741dee7c2babb9dbe6ed53c36fc6852d3a4890",
+      "receipt": "dd0dc2b19b14fcb978c385a7ad4477668c659caed5f1539e4e352f37534bf9f5"
+    },
+    {
+      "tick": 0,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "gather",
+      "param_names": [
+        "site"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 1707,
+      "output_tokens": 33,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 4559.03,
+      "prompt_sha256": "d3cdc7495ad03a7beab1e0d97bf3bf2d5255f1d575bfe706a0af1a9aac408d05",
+      "response_sha256": "1aab0a38c2501b9b0f39bca128741dee7c2babb9dbe6ed53c36fc6852d3a4890",
+      "receipt": "4c3a01206b5632f43b14f6f01895d6f693c211253b1902b092ec99b213d7801d"
+    },
+    {
+      "tick": 5,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "move",
+      "param_names": [
+        "x",
+        "y"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 6341,
+      "output_tokens": 33,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 14547.93,
+      "prompt_sha256": "d84743c8dde7ab01b2e5156b4944fedab9b27355d813633dccd1f30d6d361e4c",
+      "response_sha256": "6f12b3f804a21ccd09936bf1c6cd526c4ef4aeecfa02088a8992f8a6f458123b",
+      "receipt": "91d6a05dc886ef74dcff960e476f8fc1ca366b76677e5b837edb247cfd4ccc98"
+    },
+    {
+      "tick": 5,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "move",
+      "param_names": [
+        "x",
+        "y"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 3356,
+      "output_tokens": 31,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 7738.23,
+      "prompt_sha256": "b38c49030bc58a246b3f2af3bb11656e29becf9f5ff3742499f124fa7efcc8c1",
+      "response_sha256": "3548d54e5a69771c4ec7a41d66a94e9dd1a34cf1fb9021ef048f11650cdd6e86",
+      "receipt": "7db1fcf8ea3e92a110866ab8b154e97a0a2e35b062b6da8eba7f798fd6b6fe2c"
+    },
+    {
+      "tick": 10,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "move",
+      "param_names": [
+        "x",
+        "y"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 8867,
+      "output_tokens": 31,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 18776.62,
+      "prompt_sha256": "2f2c492cae8cfc3ad46fd7d46a3329fa0a19b39d66d453a7ca95d390ece4c5af",
+      "response_sha256": "3548d54e5a69771c4ec7a41d66a94e9dd1a34cf1fb9021ef048f11650cdd6e86",
+      "receipt": "e832503c6f7c981fe5727c3c758662c7fd5e16f63c6202460b3cc2160d4d2d52"
+    },
+    {
+      "tick": 10,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "move",
+      "param_names": [
+        "x",
+        "y"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 5181,
+      "output_tokens": 33,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 9914.24,
+      "prompt_sha256": "790fc9fd640825c93b2c8780cf541f69942a63bee9340802009223484fc940c6",
+      "response_sha256": "274bf1466f6de15bd56374578c90d6b6195b6ebcc3ad395ca74b43d5ce99d88a",
+      "receipt": "2280ca382e52bd890fb167b59508e91855b90443199ca75ad972fecaf72b5ecd"
+    },
+    {
+      "tick": 15,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "move",
+      "param_names": [
+        "x",
+        "y"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 8781,
+      "output_tokens": 31,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 17795.39,
+      "prompt_sha256": "8e3fa7038b6da6214cfd9bf70f5897c39c45667a41344182bc6828a7a12a161f",
+      "response_sha256": "3548d54e5a69771c4ec7a41d66a94e9dd1a34cf1fb9021ef048f11650cdd6e86",
+      "receipt": "6d509d084f6beaa21898ed059282faed4a0518f462cce84431121508481b640b"
+    },
+    {
+      "tick": 15,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "move",
+      "param_names": [
+        "x",
+        "y"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 6524,
+      "output_tokens": 31,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 12495.02,
+      "prompt_sha256": "faaae727db6c55dc0774297ccb1a31b5582596e0b0ec6d44e4d9e6c9f8990be2",
+      "response_sha256": "3548d54e5a69771c4ec7a41d66a94e9dd1a34cf1fb9021ef048f11650cdd6e86",
+      "receipt": "3ea92683f6431fb53dc7d72d32f6f51ebe091521db6583309ddde632fb7e26e8"
+    },
+    {
+      "tick": 20,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "move",
+      "param_names": [
+        "x",
+        "y"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 9384,
+      "output_tokens": 31,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 19465.91,
+      "prompt_sha256": "4fac5ea3e0512f1c2eb84934b8b8eee2938c691038af6db8ef3e01a217acac26",
+      "response_sha256": "3548d54e5a69771c4ec7a41d66a94e9dd1a34cf1fb9021ef048f11650cdd6e86",
+      "receipt": "cfa56597f9c47bfbdceef32598d7fe6868be2cf71fd301c04ed4de24b815662d"
+    },
+    {
+      "tick": 20,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "consume",
+      "param_names": [],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 6312,
+      "output_tokens": 24,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 10373.39,
+      "prompt_sha256": "7c4380524e634270b64ea2a420ae4398aecaa729676e8a16388223b7e3853c13",
+      "response_sha256": "a4c70faf19cf6c825aba1ccd8b6c7cd35375f7deb3e3ba39c60774a4627cba5b",
+      "receipt": "73e502c6439e4bd2a8ec40520419a65418c87415b0c57b7f23c682214acfa97a"
+    },
+    {
+      "tick": 25,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "test_artifact",
+      "param_names": [
+        "artifact"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 9299,
+      "output_tokens": 84,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 38760.49,
+      "prompt_sha256": "059d85b700ea4791bef531fbb811737291e1a35958e1be773c6cbd31c94f5d29",
+      "response_sha256": "738d435f14650b5ef0b7a09f4e1f587a55543ddc459d81799b33d249c5dddc51",
+      "receipt": "7442d486aff0aad83f481a7cd16eefb17cc183ab034ca86745bcd23d7031f20b"
+    },
+    {
+      "tick": 25,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "use_artifact",
+      "param_names": [
+        "artifact"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 7038,
+      "output_tokens": 82,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 29578.57,
+      "prompt_sha256": "5bce301f8d15e631d942bf13e25746a8b41a11bb5ffd45ec9a45d15d51097399",
+      "response_sha256": "3764ad13555cb5ce523b6601238645203471f74eb726fbcaa3c944dd038595ea",
+      "receipt": "6f58e717d70d048b4b5c7cc8ac68d64ef026e9c6319a468175f92282b651a8a5"
+    },
+    {
+      "tick": 30,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "test_artifact",
+      "param_names": [
+        "artifact"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 9735,
+      "output_tokens": 78,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 38273.13,
+      "prompt_sha256": "3ce5c535ab2a915f479e6bdc3fd75bf19b58603b480db7dd316251c2505ac47f",
+      "response_sha256": "cecba6ebf5d9a38367d0912021943faae12892a5df93d6187d2d6a6b265ab4c7",
+      "receipt": "d9ea2bcc7d0fab4921aa1df850fbac8a48b59db37352f4e001015b9462811a78"
+    },
+    {
+      "tick": 30,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "gather",
+      "param_names": [
+        "site"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 7208,
+      "output_tokens": 32,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 15284.26,
+      "prompt_sha256": "61a048b1c8b55dac6b9067858e2b745fb702e2a5263e2782b7f0b802dc972278",
+      "response_sha256": "71181cb16f33d273ee6ea5678031d04918f2a1bfbc135e4e41019526bab044b6",
+      "receipt": "aaea7c74d97c0c0d30a5f15bdafc073c962ed2400ecc7103d3ac12a9791a4d83"
+    },
+    {
+      "tick": 35,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "move",
+      "param_names": [
+        "x",
+        "y"
+      ],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 9022,
+      "output_tokens": 31,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 18364.64,
+      "prompt_sha256": "1f05195fa63efe531d72fd3d63da3c7786079fc1e76ad6b300da843dfae77331",
+      "response_sha256": "2634f20c51efbeb2a88a7372339c8cb5fe02d5f40117cdc81f042313b2826fd7",
+      "receipt": "7f1a8779a872260c41da164c1ad1c3ede2dec46f92634cfd0515ff3292dcbd7c"
+    },
+    {
+      "tick": 35,
+      "role": "primary",
+      "status": "consumed",
+      "finish_reason": "stop",
+      "returned_model": "qwen3:4b",
+      "action_kind": "consume",
+      "param_names": [],
+      "parse_error": null,
+      "blocked_reason": null,
+      "input_tokens": 6972,
+      "output_tokens": 24,
+      "thinking_tokens": null,
+      "usage_basis": "reported",
+      "latency_ms": 12409.88,
+      "prompt_sha256": "8c15016245b4f779527aab367cf62eda4a20c661acebbe62e4835895cec51379",
+      "response_sha256": "a4c70faf19cf6c825aba1ccd8b6c7cd35375f7deb3e3ba39c60774a4627cba5b",
+      "receipt": "60cdb79739dca1bc7c38671e67227a50405b6383a24585235074227fc31d4506"
+    }
+  ]
+}
