@@ -61,7 +61,8 @@ class AdapterConfig(BaseModel):
     request_logging: bool | None = None                      # sent as the request-level `store` field
     # None = genesis-gemini-wire-1 (profiles written before v0.6.2); new Gemini profiles set genesis-gemini-wire-2
     # Ollama: None = the loose v0.6.0 output schema; "genesis-ollama-typed-1" = the typed per-kind schema (v0.6.3)
-    wire_schema: Literal["genesis-gemini-wire-1", "genesis-gemini-wire-2", "genesis-ollama-typed-1"] | None = None
+    wire_schema: Literal["genesis-gemini-wire-1", "genesis-gemini-wire-2", "genesis-gemini-wire-3",
+                         "genesis-ollama-typed-1", "genesis-ollama-typed-2"] | None = None
     # None = genesis-prompt-1 (every profile written before v0.6.3)
     prompt_version: Literal["genesis-prompt-1", "genesis-prompt-2"] | None = None
     # local pacing between dispatches (wall clock; set from the project's actual quota; ticks are not a rate limit)

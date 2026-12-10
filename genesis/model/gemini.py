@@ -46,6 +46,7 @@ from ..models import JSON
 from . import GEMINI_ADAPTER_VERSION
 from ..engine import OPTIONAL_PARAMS, PARAMS
 from ..models import RESOURCES
+from .. import workshop as ws
 from .adapter import AdapterResult
 from .schema import KINDS, MAX_EXPLANATION, STANDING_KINDS, STRUCTURED_PARAMS
 
@@ -73,28 +74,86 @@ def _param_schema(name: str) -> JSON:
     return {"type": "string"}
 
 
-def _wire2() -> JSON:
+PROGRAM_DEPTH = 2          # if_lt nesting expressible in typed program schemas (the language itself allows depth 6)
+
+
+def _obj(required: list[str], props: JSON) -> JSON:
+    return {"type": "object", "additionalProperties": False, "required": required, "properties": props}
+
+
+def _ref(field: str, depth: int) -> JSON:
+    return {"$ref": f"#/$defs/{field}_{depth}"}
+
+
+def _expr_def(field: str, depth: int) -> JSON:
+    """A workshop-1 expression for one decision field at a given remaining depth. Definitions reference only the next
+    shallower one, so nothing is recursive (Gemini allows cycles only in non-required properties; then/else are required)."""
+    low, high = ws.FIELDS[field]
+    const = _obj(["op", "value"], {"op": {"type": "string", "enum": ["const"]}, "value": {"type": "integer", "minimum": low, "maximum": high}})
+    call = _obj(["op", "artifact"], {"op": {"type": "string", "enum": ["call"]}, "artifact": {"type": "string", "description": "64-hex id of a held component"}})
+    if depth == 0:
+        return {"anyOf": [const, call]}
+    if_lt = _obj(["op", "measure", "threshold", "then", "else"],
+                 {"op": {"type": "string", "enum": ["if_lt"]}, "measure": {"type": "string", "enum": sorted(ws.MEASURES)},
+                  "threshold": {"type": "integer", "minimum": 0, "maximum": 101}, "then": _ref(field, depth - 1), "else": _ref(field, depth - 1)})
+    return {"anyOf": [const, if_lt, call]}
+
+
+def program_defs(depth: int = PROGRAM_DEPTH) -> JSON:
+    return {f"{f}_{d}": _expr_def(f, d) for f in ws.FIELDS for d in range(depth + 1)}
+
+
+def program_schema(depth: int = PROGRAM_DEPTH) -> JSON:
+    """workshop-1 programs: a workflow setting every field, or a component for one field (refs into program_defs)."""
+    workflow = _obj(["op", *ws.FIELDS], {"op": {"type": "string", "enum": ["workflow"]}, **{f: _ref(f, depth) for f in ws.FIELDS}})
+    components = [_obj(["op", "field", "expr"], {"op": {"type": "string", "enum": ["component"]}, "field": {"type": "string", "enum": [f]},
+                                                 "expr": _ref(f, depth)}) for f in ws.FIELDS]
+    return {"anyOf": [workflow, *components]}
+
+
+def _typed(programs: bool, explanation_max: int | None) -> JSON:
     branches = []
     for kind in KINDS:
-        if kind in WIRE2_EXCLUDED:
+        if kind in WIRE2_EXCLUDED and not programs:
             continue
         names = sorted(PARAMS[kind] | OPTIONAL_PARAMS.get(kind, set()))
         params: JSON = {"type": "object"}
-        if names:
-            params = {"type": "object", "additionalProperties": False, "required": sorted(PARAMS[kind]),
-                      "properties": {n: _param_schema(n) for n in names}}
-        props: JSON = {"kind": {"type": "string", "enum": [kind]}, "params": params,
-                       "explanation": {"type": "string", "description": f"optional, at most {MAX_EXPLANATION} characters"}}
+        if kind == "propose_artifact":
+            params = _obj(["parent", "program"], {"program": program_schema(), "parent": _param_schema("parent"),
+                                                  "sources": {"type": "array", "items": {"type": "string"}, "maxItems": 3},
+                                                  "operator": {"type": "string"}})
+        elif names:
+            params = _obj(sorted(PARAMS[kind]), {n: _param_schema(n) for n in names})
+        explanation: JSON = {"type": "string", "description": f"optional, at most {MAX_EXPLANATION} characters"}
+        if explanation_max is not None:
+            explanation["maxLength"] = explanation_max
+        props: JSON = {"kind": {"type": "string", "enum": [kind]}, "params": params, "explanation": explanation}
         if kind in STANDING_KINDS:
             props["standing"] = {"type": "boolean"}
-        branches.append({"type": "object", "additionalProperties": False, "required": ["kind", "params"], "properties": props})
-    return {"anyOf": branches}
+        branches.append(_obj(["kind", "params"], props))
+    return {"$defs": program_defs(), "anyOf": branches} if programs else {"anyOf": branches}
+
+
+def _wire2() -> JSON:
+    return _typed(programs=False, explanation_max=None)
+
+
+# version -> (typed programs?, explanation maxLength). wire-2 / typed-1 are unchanged from v0.6.2 / v0.6.3.
+# Gemini's documented subset has no maxLength, so Gemini schemas never send it; Ollama's grammar honours it.
+TYPED_SCHEMAS = {"genesis-gemini-wire-2": (False, None), "genesis-gemini-wire-3": (True, None),
+                 "genesis-ollama-typed-1": (False, None), "genesis-ollama-typed-2": (True, MAX_EXPLANATION)}
+
+
+def excluded_kinds(version: str | None) -> list[str]:
+    if version in TYPED_SCHEMAS:
+        return [] if TYPED_SCHEMAS[version][0] else WIRE2_EXCLUDED
+    return []
 
 
 def wire_schema(version: str = "genesis-gemini-wire-2") -> JSON:
-    """The JSON Schema sent as responseFormat.text.schema (documented subset only)."""
-    if version == "genesis-gemini-wire-2":
-        return _wire2()
+    """The JSON Schema sent as the structured-output schema (documented subset only)."""
+    if version in TYPED_SCHEMAS:
+        return _typed(*TYPED_SCHEMAS[version])
     if version != "genesis-gemini-wire-1":
         raise ValueError(f"unknown wire schema {version}")
     return {"type": "object", "additionalProperties": False, "required": ["kind", "params"],
@@ -106,7 +165,7 @@ def wire_schema(version: str = "genesis-gemini-wire-2") -> JSON:
 
 def capabilities(cfg: JSON) -> JSON:
     return {"adapter": GEMINI_ADAPTER_VERSION, "wire_schema": cfg.get("wire_schema") or "genesis-gemini-wire-1",
-            "wire_schema_excluded_kinds": WIRE2_EXCLUDED if cfg.get("wire_schema") == "genesis-gemini-wire-2" else [],
+            "wire_schema_excluded_kinds": excluded_kinds(cfg.get("wire_schema")),
             "wire_protocol": f"Gemini Developer API POST /{API_VERSION}/models/{{model}}:generateContent (stateless, non-streamed)",
             "structured_outputs": bool(cfg.get("structured_outputs", True)),
             "schema_enforcement": "wire schema constrains format only (no maxLength; wire-2 types each kind's parameters); the strict local parser enforces the full contract",

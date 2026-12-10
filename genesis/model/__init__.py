@@ -25,5 +25,5 @@ PARSER_VERSION = "genesis-parser-1"
 ADAPTER_VERSION = "ollama-chat-1"
 GEMINI_ADAPTER_VERSION = "gemini-generatecontent-1"
 GEMINI_WIRE_SCHEMA_VERSION = "genesis-gemini-wire-2"          # current; wire-1 kept only so old recordings re-execute
-GEMINI_WIRE_SCHEMAS = ("genesis-gemini-wire-1", "genesis-gemini-wire-2")
+GEMINI_WIRE_SCHEMAS = ("genesis-gemini-wire-1", "genesis-gemini-wire-2", "genesis-gemini-wire-3")
 OLLAMA_TYPED_SCHEMA = "genesis-ollama-typed-1"   # the wire-2 generator sent as Ollama's `format`

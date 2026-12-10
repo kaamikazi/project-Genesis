@@ -59,9 +59,9 @@ def request_format(cfg: JSON):
     a schema whose `params` has no properties lets grammar-constrained decoders emit no parameters at all."""
     if not cfg.get("structured_outputs", True):
         return "json"
-    if cfg.get("wire_schema") == "genesis-ollama-typed-1":
+    if cfg.get("wire_schema") in ("genesis-ollama-typed-1", "genesis-ollama-typed-2"):
         from .gemini import wire_schema
-        return wire_schema("genesis-gemini-wire-2")
+        return wire_schema(cfg["wire_schema"])            # typed-2 adds workshop-1 programs and an explanation maxLength
     return output_schema()
 
 
