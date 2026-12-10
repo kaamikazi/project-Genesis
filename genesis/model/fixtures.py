@@ -48,8 +48,9 @@ def fixture_policy(obs: JSON) -> JSON:
 class FixtureResponder:
     """Turns an Ollama /api/chat request body into a response, deterministically. Thread-safe call counter."""
 
-    def __init__(self, script: dict[int, str] | None = None, model: str = "fixture-policy-1", policy=fixture_policy):
+    def __init__(self, script: dict[int, str] | None = None, model: str = "fixture-policy-1", policy=fixture_policy, constrain: bool = False):
         self.script, self.model, self.policy = dict(script or {}), model, policy
+        self.constrain = constrain              # filter answers through the request's `format` schema (see constrain_to_schema)
         self.calls = 0
         self.requests: list[JSON] = []
         self.lock = threading.Lock()
@@ -69,6 +70,8 @@ class FixtureResponder:
         user = next(m["content"] for m in request["messages"] if m["role"] == "user")
         obs = extract_observation(user)
         action = self.policy(obs)
+        if self.constrain and isinstance(request.get("format"), dict):
+            action = constrain_to_schema(action, request["format"])
         if fault == "invalid-json":
             content = '{"kind": "consume", "params": {'                       # truncated JSON
         elif fault == "illegal-action":

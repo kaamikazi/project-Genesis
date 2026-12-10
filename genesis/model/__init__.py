@@ -18,10 +18,12 @@ Modules
 Nothing here is evidence of model competence: fixture responses are scripted.
 """
 
-PROMPT_VERSION = "genesis-prompt-1"
+PROMPT_VERSION = "genesis-prompt-1"          # the default for profiles that do not name one (keeps old hashes)
+PROMPT_VERSIONS = ("genesis-prompt-1", "genesis-prompt-2")
 ACTION_SCHEMA_VERSION = "genesis-action-schema-1"
 PARSER_VERSION = "genesis-parser-1"
 ADAPTER_VERSION = "ollama-chat-1"
 GEMINI_ADAPTER_VERSION = "gemini-generatecontent-1"
 GEMINI_WIRE_SCHEMA_VERSION = "genesis-gemini-wire-2"          # current; wire-1 kept only so old recordings re-execute
 GEMINI_WIRE_SCHEMAS = ("genesis-gemini-wire-1", "genesis-gemini-wire-2")
+OLLAMA_TYPED_SCHEMA = "genesis-ollama-typed-1"   # the wire-2 generator sent as Ollama's `format`

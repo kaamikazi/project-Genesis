@@ -53,6 +53,9 @@ class SimulatedCrash(RuntimeError):
     """Raised by test hooks to emulate the process ending at a chosen point."""
 
 
+REPAIR_FAILURE_WINDOW = 2
+
+
 def live_guard(profile: ModelProfile, transport) -> None:
     """Every condition a dispatch needs, checked before anything is reserved. Raises; never prints secrets."""
     if profile.mode == "live" and not (profile.live_authorized and os.environ.get("GENESIS_LIVE_MODEL_CALLS") == "1"):
@@ -122,6 +125,7 @@ class ModelRuntime:
         self.cfg_hash = config_hash(profile)
         self.source = "recorded" if profile.mode == "recorded" else (transport.kind if transport else profile.mode)
         self.wire = gemini if profile.adapter.provider == "gemini" else adapter
+        self.prompt_version = profile.adapter.prompt_version or PROMPT_VERSION
 
     def _hook(self, point: str) -> None:
         if point in self.hooks:
@@ -181,12 +185,16 @@ class ModelRuntime:
         for attempt, role in ((0, "primary"), (1, "repair")):
             if role == "repair" and (self.profile.repair_limit < 1 or error is None):
                 break
+            if role == "repair" and self._repairs_failing(aid, tick):
+                return Prepared("fallback", f"{reason}; primary output unusable ({error}); repair suspended: this agent's last "
+                                f"{REPAIR_FAILURE_WINDOW} repairs all failed", obs_hash, decision_ids=ids, new_calls=new_calls, new_tokens=new_tokens)
             try:
-                messages, meta = build_messages(obs, self.profile.adapter.max_input_bytes, repair_error=error if role == "repair" else None)
+                messages, meta = build_messages(obs, self.profile.adapter.max_input_bytes, repair_error=error if role == "repair" else None,
+                                                prompt_version=self.prompt_version)
             except ValueError as exc:
                 return Prepared("fallback", f"{reason}; prompt not built: {exc}", obs_hash, decision_ids=ids, new_calls=new_calls, new_tokens=new_tokens)
             prompt_text = "\n\n".join(m["content"] for m in messages)
-            identity = ledger.decision_identity(self.run_id, aid, tick, role, attempt, obs_hash, PROMPT_VERSION, ACTION_SCHEMA_VERSION, self.cfg_hash)
+            identity = ledger.decision_identity(self.run_id, aid, tick, role, attempt, obs_hash, self.prompt_version, ACTION_SCHEMA_VERSION, self.cfg_hash)
             did = ledger.decision_id(identity)
             ids.append(did)
             row = self._obtain(did, identity, aid, tick, role, attempt, ids[-2] if role == "repair" else None, messages, prompt_text, meta)
@@ -209,6 +217,15 @@ class ModelRuntime:
                             decision_ids=ids, receipt=row["receipt"], source=row["source"], new_calls=new_calls, new_tokens=new_tokens)
         return Prepared("fallback", f"{reason}; unusable model output after repair limit: {error}", obs_hash, decision_ids=ids,
                         new_calls=new_calls, new_tokens=new_tokens)
+
+    def _repairs_failing(self, aid: str, tick: int) -> bool:
+        """v0.6.3: after REPAIR_FAILURE_WINDOW consecutive failed repairs for an agent (earlier ticks, any source), further
+        repairs are not sent for that agent in this run; the decision becomes a labelled fallback instead."""
+        with self.store.connection() as db:
+            repairs = [r for r in ledger.rows(db, self.run_id, aid) if r["role"] == "repair" and r["tick"] < tick
+                       and r["status"] in ("completed", "consumed", "expired-unconsumed")]
+        last = repairs[-REPAIR_FAILURE_WINDOW:]
+        return len(last) == REPAIR_FAILURE_WINDOW and all(r.get("parse_error") for r in last)
 
     # --- one request -------------------------------------------------------------------------------------------
     def _obtain(self, did: str, identity: JSON, aid: str, tick: int, role: str, attempt: int, parent: str | None,

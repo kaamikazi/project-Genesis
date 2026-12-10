@@ -28,6 +28,7 @@ def reexecute(store, run_id: str) -> JSON:
     with store.connection() as db:
         rows = {r["decision_id"]: r for r in model_ledger.rows(db, run_id)}
     cfg_hash = config_hash(profile)
+    prompt_version = profile.adapter.prompt_version or PROMPT_VERSION
     checked = matched = 0
     mismatches: list[JSON] = []
     by_mode: dict[str, int] = {}
@@ -67,9 +68,10 @@ def reexecute(store, run_id: str) -> JSON:
                     if row is None:
                         problems.append(f"missing ledger row {did[:12]}")
                         break
-                    messages, _ = build_messages(obs, profile.adapter.max_input_bytes, repair_error=error if row["role"] == "repair" else None)
+                    messages, _ = build_messages(obs, profile.adapter.max_input_bytes, repair_error=error if row["role"] == "repair" else None,
+                                                 prompt_version=prompt_version)
                     identity = model_ledger.decision_identity(run_id, agent, state["tick"], row["role"], row["attempt"], digest(obs),
-                                                             PROMPT_VERSION, ACTION_SCHEMA_VERSION, cfg_hash)
+                                                             prompt_version, ACTION_SCHEMA_VERSION, cfg_hash)
                     if model_ledger.decision_id(identity) != did or row["identity"] != identity:
                         problems.append(f"{row['role']} identity does not recompute")
                     if digest(messages) != row["prompt_hash"]:
@@ -101,6 +103,6 @@ def reexecute(store, run_id: str) -> JSON:
                 matched += 1
     consumed = [r for r in rows.values() if r["status"] == "consumed"]
     return {"mode": "decision re-execution from recordings (no provider contacted)", "run_id": run_id, "parser_version": PARSER_VERSION,
-            "prompt_version": PROMPT_VERSION, "schema_version": ACTION_SCHEMA_VERSION, "config_hash": cfg_hash,
+            "prompt_version": prompt_version, "schema_version": ACTION_SCHEMA_VERSION, "config_hash": cfg_hash,
             "model_decisions_by_mode": by_mode, "checked": checked, "matched": matched, "mismatches": mismatches[:20],
             "mismatch_count": len(mismatches), "consumed_rows": len(consumed), "all_matched": not mismatches}

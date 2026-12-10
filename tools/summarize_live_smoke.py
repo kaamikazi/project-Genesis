@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from genesis.storage import Store  # noqa: E402
-from tools.gemini_smoke import report  # noqa: E402
+from tools.model_smoke import report  # noqa: E402
 
 
 def sha(text: str | None) -> str | None:
@@ -41,7 +41,7 @@ def summarize(db: Path, label: str) -> dict:
         usage = json.loads(r["usage"]) if r["usage"] else {}
         rec = json.loads(r["reconciled"]) if r["reconciled"] else {}
         parsed = json.loads(r["parsed"]) if r["parsed"] else None
-        requests.append({"tick": r["tick"], "role": r["role"], "status": r["status"], "finish_reason": usage.get("finish_reason"),
+        requests.append({"tick": r["tick"], "role": r["role"], "status": r["status"], "finish_reason": usage.get("finish_reason") or usage.get("done_reason"),
                          "returned_model": r["returned_model"], "action_kind": parsed["kind"] if parsed else None,
                          "param_names": sorted(parsed["params"]) if parsed else None,
                          "parse_error": (r["parse_error"] or "")[:120] or None, "blocked_reason": (r["fallback"] or "")[:120] or None,

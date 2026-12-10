@@ -19,7 +19,8 @@ from . import ACTION_SCHEMA_VERSION, ADAPTER_VERSION, GEMINI_ADAPTER_VERSION, PA
 
 GEMINI_ORIGIN = "https://generativelanguage.googleapis.com"
 OLLAMA_ONLY = ("keep_alive", "think")
-GEMINI_ONLY = ("provider", "thinking_level", "request_logging", "wire_schema")
+GEMINI_ONLY = ("provider", "thinking_level", "request_logging")
+VERSIONED = ("wire_schema", "prompt_version")             # enter the hash through the versions list, only when set
 NOT_REQUEST_CONTENT = ("base_url", "min_dispatch_interval_s")
 
 
@@ -59,7 +60,10 @@ class AdapterConfig(BaseModel):
     thinking_level: Literal["minimal", "low", "medium", "high"] | None = None
     request_logging: bool | None = None                      # sent as the request-level `store` field
     # None = genesis-gemini-wire-1 (profiles written before v0.6.2); new Gemini profiles set genesis-gemini-wire-2
-    wire_schema: Literal["genesis-gemini-wire-1", "genesis-gemini-wire-2"] | None = None
+    # Ollama: None = the loose v0.6.0 output schema; "genesis-ollama-typed-1" = the typed per-kind schema (v0.6.3)
+    wire_schema: Literal["genesis-gemini-wire-1", "genesis-gemini-wire-2", "genesis-ollama-typed-1"] | None = None
+    # None = genesis-prompt-1 (every profile written before v0.6.3)
+    prompt_version: Literal["genesis-prompt-1", "genesis-prompt-2"] | None = None
     # local pacing between dispatches (wall clock; set from the project's actual quota; ticks are not a rate limit)
     min_dispatch_interval_s: float = Field(default=0.0, ge=0, le=3600)
 
@@ -68,6 +72,8 @@ class AdapterConfig(BaseModel):
         wrong = [k for k in (OLLAMA_ONLY if self.provider == "gemini" else GEMINI_ONLY[1:]) if getattr(self, k) is not None]
         if wrong:
             raise ValueError(f"fields {wrong} do not apply to provider {self.provider}")
+        if self.wire_schema is not None and self.wire_schema.startswith("genesis-gemini") != (self.provider == "gemini"):
+            raise ValueError(f"wire_schema {self.wire_schema} does not apply to provider {self.provider}")
         return self
 
     @model_validator(mode="after")
@@ -142,14 +148,15 @@ def config_hash(profile: ModelProfile) -> str:
     """Everything that determines request content (not budgets, mode, authorization or the endpoint address, so a
     recording made through one loopback port or host can be continued through another)."""
     a = profile.adapter
+    prompt = a.prompt_version or PROMPT_VERSION
     if a.provider == "ollama":
-        # exactly the v0.6.0 hash input, so existing Ollama recordings and identities still match
-        content = a.model_dump(exclude={*NOT_REQUEST_CONTENT, *GEMINI_ONLY})
-        versions = [PROMPT_VERSION, ACTION_SCHEMA_VERSION, PARSER_VERSION, ADAPTER_VERSION]
+        # exactly the v0.6.0 hash input when the v0.6.3 fields are unset, so old recordings and identities still match
+        content = a.model_dump(exclude={*NOT_REQUEST_CONTENT, *GEMINI_ONLY, *VERSIONED})
+        versions = [prompt, ACTION_SCHEMA_VERSION, PARSER_VERSION, ADAPTER_VERSION] + ([a.wire_schema] if a.wire_schema else [])
     else:
         # the wire schema enters through the versions list so v0.6.1 profiles (no field) keep their exact hash
-        content = a.model_dump(exclude={*NOT_REQUEST_CONTENT, *OLLAMA_ONLY, "wire_schema"})
-        versions = [PROMPT_VERSION, ACTION_SCHEMA_VERSION, PARSER_VERSION, GEMINI_ADAPTER_VERSION, a.wire_schema or "genesis-gemini-wire-1"]
+        content = a.model_dump(exclude={*NOT_REQUEST_CONTENT, *OLLAMA_ONLY, *VERSIONED})
+        versions = [prompt, ACTION_SCHEMA_VERSION, PARSER_VERSION, GEMINI_ADAPTER_VERSION, a.wire_schema or "genesis-gemini-wire-1"]
     return digest({"adapter": content, "versions": versions, "repair_limit": profile.repair_limit})
 
 

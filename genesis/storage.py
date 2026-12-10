@@ -237,7 +237,9 @@ class Store:
         if profile.mode == "mock-http":
             return HttpTransport("mock-http", loopback_only=True)
         if profile.mode == "live":
-            return HttpTransport("live", loopback_only=False)
+            from urllib.parse import urlparse
+            local = urlparse(profile.adapter.base_url).hostname in ("127.0.0.1", "localhost", "::1")
+            return HttpTransport("live", loopback_only=local)      # a local Ollama server never leaves this machine
         return None
 
     def list_runs(self) -> list[JSON]:

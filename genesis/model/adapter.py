@@ -47,14 +47,26 @@ class AdapterResult:
 def capabilities(cfg: JSON) -> JSON:
     return {"adapter": ADAPTER_VERSION, "wire_protocol": "Ollama POST /api/chat, non-streamed (stream=false)",
             "structured_outputs": bool(cfg.get("structured_outputs", True)),
+            "format_schema": cfg.get("wire_schema") or "loose output schema (v0.6.0)",
             "reports_usage": "prompt_eval_count / eval_count when present (otherwise usage is estimated, labelled)",
             "output_limit": "options.num_predict = max_output_tokens", "idempotency_key": False, "status_lookup": False,
             "streaming": False, "reasoning_fields": "discarded (message.thinking is never stored)"}
 
 
+def request_format(cfg: JSON):
+    """`format`: "json" without structured outputs; the loose v0.6.0 schema by default; or, with wire_schema
+    genesis-ollama-typed-1 (v0.6.3), the typed per-kind schema also used for Gemini (genesis-gemini-wire-2), because
+    a schema whose `params` has no properties lets grammar-constrained decoders emit no parameters at all."""
+    if not cfg.get("structured_outputs", True):
+        return "json"
+    if cfg.get("wire_schema") == "genesis-ollama-typed-1":
+        from .gemini import wire_schema
+        return wire_schema("genesis-gemini-wire-2")
+    return output_schema()
+
+
 def build_request(messages: list[JSON], cfg: JSON) -> tuple[str, bytes, dict[str, str]]:
-    body = {"model": cfg["model"], "messages": messages, "stream": False,
-            "format": output_schema() if cfg.get("structured_outputs", True) else "json",
+    body = {"model": cfg["model"], "messages": messages, "stream": False, "format": request_format(cfg),
             "options": {"temperature": cfg.get("temperature", 0), "num_predict": cfg["max_output_tokens"]}}
     if cfg.get("seed") is not None:
         body["options"]["seed"] = cfg["seed"]
