@@ -124,6 +124,10 @@ def _typed(programs: bool, explanation_max: int | None) -> JSON:
                                                   "operator": {"type": "string"}})
         elif names:
             params = _obj(sorted(PARAMS[kind]), {n: _param_schema(n) for n in names})
+        elif programs:
+            # v0.6.4 schemas: an explicitly empty object. A bare {"type": "object"} lets llama.cpp grammars (Ollama)
+            # emit arbitrary keys (seen live: consume with amount/resource); wire-2 / typed-1 keep the released form.
+            params = _obj([], {})
         explanation: JSON = {"type": "string", "description": f"optional, at most {MAX_EXPLANATION} characters"}
         if explanation_max is not None:
             explanation["maxLength"] = explanation_max

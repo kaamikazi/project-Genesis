@@ -181,3 +181,20 @@ def test_old_ollama_runs_cut_by_the_server_are_detected_from_their_counts():
     assert context_truncation(1707, 33, 6050, None) is None                # ticks 0 and 5 were intact
     assert context_truncation(3356, 59, 10576, None) is None
     assert context_truncation(8000, 190, 24000, 8192)
+
+
+def test_parameter_free_kinds_are_explicitly_empty_in_v064_schemas():
+    for v in ("genesis-gemini-wire-3", "genesis-ollama-typed-2"):
+        for b in gemini.wire_schema(v)["anyOf"]:
+            kind = b["properties"]["kind"]["enum"][0]
+            params = b["properties"]["params"]
+            if not (PARAMS_OF(kind)):
+                assert params == {"type": "object", "additionalProperties": False, "required": [], "properties": {}}, (v, kind)
+    # released schemas unchanged: parameter-free kinds are a bare object there
+    consume = next(b for b in gemini.wire_schema("genesis-gemini-wire-2")["anyOf"] if b["properties"]["kind"]["enum"] == ["consume"])
+    assert consume["properties"]["params"] == {"type": "object"}
+
+
+def PARAMS_OF(kind):
+    from genesis.engine import OPTIONAL_PARAMS, PARAMS
+    return PARAMS[kind] | OPTIONAL_PARAMS.get(kind, set())
