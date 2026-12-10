@@ -18,9 +18,9 @@ from ..models import JSON, digest
 from . import ACTION_SCHEMA_VERSION, ADAPTER_VERSION, GEMINI_ADAPTER_VERSION, PARSER_VERSION, PROMPT_VERSION
 
 GEMINI_ORIGIN = "https://generativelanguage.googleapis.com"
-OLLAMA_ONLY = ("keep_alive", "think")
+OLLAMA_ONLY = ("keep_alive", "think", "context_tokens")
 GEMINI_ONLY = ("provider", "thinking_level", "request_logging")
-VERSIONED = ("wire_schema", "prompt_version")             # enter the hash through the versions list, only when set
+VERSIONED = ("wire_schema", "prompt_version", "context_tokens")   # enter the hash through the versions list, only when set
 NOT_REQUEST_CONTENT = ("base_url", "min_dispatch_interval_s")
 
 
@@ -56,6 +56,9 @@ class AdapterConfig(BaseModel):
     seed: int | None = None
     keep_alive: str | None = None
     think: bool | None = None
+    # Ollama only (v0.6.4): sent as options.num_ctx. Without it the server's default context window applies, which
+    # silently cut prompts to about 2,050 tokens in the first local run.
+    context_tokens: int | None = Field(default=None, ge=512, le=262144)
     # Gemini generateContent only (None = field not sent; the provider default applies)
     thinking_level: Literal["minimal", "low", "medium", "high"] | None = None
     request_logging: bool | None = None                      # sent as the request-level `store` field
@@ -153,7 +156,8 @@ def config_hash(profile: ModelProfile) -> str:
     if a.provider == "ollama":
         # exactly the v0.6.0 hash input when the v0.6.3 fields are unset, so old recordings and identities still match
         content = a.model_dump(exclude={*NOT_REQUEST_CONTENT, *GEMINI_ONLY, *VERSIONED})
-        versions = [prompt, ACTION_SCHEMA_VERSION, PARSER_VERSION, ADAPTER_VERSION] + ([a.wire_schema] if a.wire_schema else [])
+        versions = [prompt, ACTION_SCHEMA_VERSION, PARSER_VERSION, ADAPTER_VERSION] + ([a.wire_schema] if a.wire_schema else []) \
+            + ([f"num_ctx={a.context_tokens}"] if a.context_tokens else [])
     else:
         # the wire schema enters through the versions list so v0.6.1 profiles (no field) keep their exact hash
         content = a.model_dump(exclude={*NOT_REQUEST_CONTENT, *OLLAMA_ONLY, *VERSIONED})

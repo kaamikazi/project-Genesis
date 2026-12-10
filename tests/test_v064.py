@@ -149,3 +149,35 @@ def test_wire3_is_refused_for_nothing_and_wire1_still_refused_live():
         AdapterConfig(model="m", wire_schema="genesis-gemini-wire-3")                       # provider mismatch
     AdapterConfig(provider="gemini", model="m", wire_schema="genesis-gemini-wire-3")
     parse_proposal(json.dumps({"kind": "propose_artifact", "params": {"program": ws.BASELINE, "parent": None}}), 4096)
+
+
+def test_context_window_is_sent_and_cut_prompts_never_become_decisions(tmp_path):
+    from genesis.model import adapter
+    from genesis.model.prompt import build_messages
+    from genesis.world import LocalObservations, new_world
+    obs = LocalObservations().build(new_world(Scenario(seed=101, task="workshop-1", ore_per_site=900)), "a01")
+    messages, _ = build_messages(obs, 16000)
+    body = json.loads(adapter.build_request(messages, AdapterConfig(model="m", context_tokens=12288).model_dump())[1])
+    assert body["options"]["num_ctx"] == 12288
+    assert "num_ctx" not in json.loads(adapter.build_request(messages, AdapterConfig(model="m").model_dump())[1])["options"]
+    responder = FixtureResponder(script={1: "context-cut"})
+    profile = ModelProfile(mode="fixture", agents=["a01"], adapter=AdapterConfig(model="m"), run_budget=BIG, agent_budget=BIG, lease_grace_ms=0)
+    store = Store(tmp_path / "c.sqlite")
+    rid = store.create(Scenario(seed=101, task="workshop-1", ore_per_site=900), model_profile=profile)
+    store.model_transports[rid] = in_process_transport(responder)
+    for _ in range(6):
+        store.step(rid)
+    first = store.model_calls(rid)[0]
+    assert first["parsed"] is None and first["parse_error"].startswith("prompt truncated") and first["usage"]["context_truncated"]
+    assert responder.calls == 2                                              # no repair after a cut prompt; next decision at tick 5
+    decision = next(d for d in store.export(rid)["ticks"][0]["record"]["decisions"] if d["action"]["agent"] == "a01")
+    assert decision["controller"] == "fallback" and "truncated" in decision["model"]["reason"]
+    assert reexecute(store, rid)["all_matched"]
+
+
+def test_old_ollama_runs_cut_by_the_server_are_detected_from_their_counts():
+    from genesis.model.adapter import context_truncation
+    assert context_truncation(2050, 31, 15223, None)                       # the first local run, ticks 10-35
+    assert context_truncation(1707, 33, 6050, None) is None                # ticks 0 and 5 were intact
+    assert context_truncation(3356, 59, 10576, None) is None
+    assert context_truncation(8000, 190, 24000, 8192)

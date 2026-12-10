@@ -87,6 +87,8 @@ class FixtureResponder:
                    "done": True, "done_reason": "stop", "total_duration": 1000, "load_duration": 0, "prompt_eval_duration": 500, "eval_duration": 500}
         if fault != "no-usage":
             payload.update(prompt_eval_count=prompt_bytes // 4, eval_count=max(1, len(content) // 4))
+        if fault == "context-cut":                  # the server evaluated far fewer tokens than the prompt holds
+            payload["prompt_eval_count"] = 500
         return 200, json.dumps(payload).encode("utf-8"), None
 
 

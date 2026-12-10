@@ -169,6 +169,13 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("a live Gemini profile must use the official Gemini origin")
     if profile.adapter.provider == "ollama" and urlparse(profile.adapter.base_url).hostname not in ("127.0.0.1", "localhost", "::1"):
         raise SystemExit("this launcher runs Ollama only on this machine (loopback endpoint)")
+    if profile.adapter.provider == "ollama":
+        import socket
+        u = urlparse(profile.adapter.base_url)
+        try:
+            socket.create_connection((u.hostname, u.port or 11434), timeout=3).close()
+        except OSError:
+            raise SystemExit("the local Ollama server is not running: start Ollama, then rerun (nothing was created or sent)") from None
     if args.profile_hash != expected:
         raise SystemExit("--profile-hash does not match this profile; run 'show' and review it first")
     out = run(scenario, profile, ticks, Path(args.db))

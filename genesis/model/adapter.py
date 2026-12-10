@@ -70,6 +70,8 @@ def build_request(messages: list[JSON], cfg: JSON) -> tuple[str, bytes, dict[str
             "options": {"temperature": cfg.get("temperature", 0), "num_predict": cfg["max_output_tokens"]}}
     if cfg.get("seed") is not None:
         body["options"]["seed"] = cfg["seed"]
+    if cfg.get("context_tokens"):
+        body["options"]["num_ctx"] = cfg["context_tokens"]
     if cfg.get("keep_alive") is not None:
         body["keep_alive"] = cfg["keep_alive"]
     if cfg.get("think") is not None:
@@ -77,6 +79,21 @@ def build_request(messages: list[JSON], cfg: JSON) -> tuple[str, bytes, dict[str
     url = cfg["base_url"].rstrip("/") + "/api/chat"
     headers = {"Content-Type": "application/json", "Accept": "application/json"}
     return url, json.dumps(body, separators=(",", ":"), sort_keys=True).encode("utf-8"), headers
+
+
+SUSPICIOUS_BYTES_PER_TOKEN = 6.0      # GENESIS prompts measure about 3 bytes per token; far more means the server dropped text
+
+
+def context_truncation(prompt_tokens: int | None, output_tokens: int | None, input_bytes: int, context_tokens: int | None) -> str | None:
+    """v0.6.4: Ollama silently drops prompt text that does not fit its context window (num_ctx). Detect it from the
+    reported counts: the window was filled, or far fewer tokens were evaluated than the prompt's size implies."""
+    if prompt_tokens is None or prompt_tokens <= 0:
+        return None
+    if context_tokens and prompt_tokens + (output_tokens or 0) >= context_tokens - 8:
+        return f"prompt filled the server context window ({prompt_tokens} of num_ctx {context_tokens} tokens)"
+    if input_bytes / prompt_tokens > SUSPICIOUS_BYTES_PER_TOKEN:
+        return f"server evaluated only {prompt_tokens} tokens for a {input_bytes}-byte prompt (likely cut by its context window)"
+    return None
 
 
 def parse_response(status: int, body: bytes, max_response_bytes: int) -> AdapterResult:

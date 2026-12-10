@@ -316,6 +316,11 @@ class ModelRuntime:
         else:
             reconciled = {**reserve, "basis": "estimated (provider did not report usage)"}
         usage = {"prompt_eval_count": result.prompt_tokens, "eval_count": result.output_tokens, "done_reason": result.done_reason}
+        cut = adapter.context_truncation(result.prompt_tokens, result.output_tokens, meta["input_bytes"], self.profile.adapter.context_tokens)
+        if cut:
+            # the answer was produced from a truncated prompt: it is recorded but never used as a decision
+            parsed, parse_error = None, f"prompt truncated by the model server: {cut}"[:300]
+            usage.update(context_truncated=True, content_error=True, repairable=False)
         row = self._finish(did, "completed", started, response=content, response_hash=digest(content), parsed=parsed, parse_error=parse_error,
                            usage=usage, reconciled=reconciled, returned_model=result.returned_model, termination=result.done_reason,
                            reexecutable=reexecutable)
