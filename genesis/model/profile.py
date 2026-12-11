@@ -67,7 +67,7 @@ class AdapterConfig(BaseModel):
     wire_schema: Literal["genesis-gemini-wire-1", "genesis-gemini-wire-2", "genesis-gemini-wire-3",
                          "genesis-ollama-typed-1", "genesis-ollama-typed-2"] | None = None
     # None = genesis-prompt-1 (every profile written before v0.6.3)
-    prompt_version: Literal["genesis-prompt-1", "genesis-prompt-2"] | None = None
+    prompt_version: Literal["genesis-prompt-1", "genesis-prompt-2", "genesis-prompt-3"] | None = None
     # local pacing between dispatches (wall clock; set from the project's actual quota; ticks are not a rate limit)
     min_dispatch_interval_s: float = Field(default=0.0, ge=0, le=3600)
 

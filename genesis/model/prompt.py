@@ -1,4 +1,4 @@
-"""Restricted, versioned prompts (genesis-prompt-1, genesis-prompt-2).
+"""Restricted, versioned prompts (genesis-prompt-1, -2, -3).
 
 Inputs are only: trusted versioned instructions, the public action contract and output schema, and the agent's
 existing restricted observation (LocalObservations, which already excludes configuration, seeds, hidden parameters,
@@ -39,10 +39,21 @@ RESOURCE_RULE = ("\nBefore choosing, read your own inventory, energy and last_re
                  "it needed.")
 
 
+# genesis-prompt-3 (v0.6.5) adds the world rules behind most rejections in the local runs (multi-tile moves, gathering
+# from afar, testing workflows not held). Each is a rule the engine already enforces, stated in terms of observed fields.
+WORLD_RULES = ("\nWorld rules the engine enforces: move goes exactly one tile up, down, left or right per action "
+               "(|x - your x| + |y - your y| must equal 1), so a distant target takes several moves; gather needs a site at "
+               "distance 0 or 1 from you (distance = |dx| + |dy|); storage, library, transfers and messages reach 2 tiles; "
+               "test_artifact works only on a workflow you created while it is still proposed or on one listed in your "
+               "known; use_artifact needs a workflow listed in your known; your proposals are limited by rules.search_budget per "
+               "lifetime (in some worlds tests and submissions draw on the same budget).")
+
+
 def instructions(version: str = PROMPT_VERSION) -> str:
     if version not in PROMPT_VERSIONS:
         raise ValueError(f"unknown prompt version {version}")
-    text = INSTRUCTIONS_TEMPLATE.replace("{resource_rule}", RESOURCE_RULE if version == "genesis-prompt-2" else "")
+    extra = {"genesis-prompt-1": "", "genesis-prompt-2": RESOURCE_RULE, "genesis-prompt-3": RESOURCE_RULE + WORLD_RULES}[version]
+    text = INSTRUCTIONS_TEMPLATE.replace("{resource_rule}", extra)
     return text.replace(f"({PROMPT_VERSION})", f"({version})", 1)
 
 

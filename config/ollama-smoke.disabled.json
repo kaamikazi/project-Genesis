@@ -1,5 +1,5 @@
 {
-  "_comment": "DISABLED local Ollama smoke-test template (v0.6.4: typed-2 schema with workshop-1 programs; researcher a00 and producer a01 model-backed; explicit 12,288-token context window). Free and private: the model runs on this machine and nothing leaves it. Copy to data/ (git-ignored), set live_authorized to true, then run tools/model_smoke.py show / live (see docs/RUNBOOK.md). No credentials are involved.",
+  "_comment": "DISABLED local Ollama smoke-test template (v0.6.5: prompt 3 with world rules; typed-2 schema with workshop-1 programs; researcher a00 and producer a01 model-backed; explicit 12,288-token context window). Free and private: the model runs on this machine and nothing leaves it. Copy to data/ (git-ignored), set live_authorized to true, then run tools/model_smoke.py show / live (see docs/RUNBOOK.md). No credentials are involved.",
   "scenario": {
     "seed": 101,
     "task": "workshop-1",
@@ -20,7 +20,7 @@
       "model": "qwen3:4b",
       "structured_outputs": true,
       "wire_schema": "genesis-ollama-typed-2",
-      "prompt_version": "genesis-prompt-2",
+      "prompt_version": "genesis-prompt-3",
       "temperature": 0.0,
       "seed": 7,
       "max_output_tokens": 1024,

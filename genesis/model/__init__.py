@@ -19,7 +19,7 @@ Nothing here is evidence of model competence: fixture responses are scripted.
 """
 
 PROMPT_VERSION = "genesis-prompt-1"          # the default for profiles that do not name one (keeps old hashes)
-PROMPT_VERSIONS = ("genesis-prompt-1", "genesis-prompt-2")
+PROMPT_VERSIONS = ("genesis-prompt-1", "genesis-prompt-2", "genesis-prompt-3")
 ACTION_SCHEMA_VERSION = "genesis-action-schema-1"
 PARSER_VERSION = "genesis-parser-1"
 ADAPTER_VERSION = "ollama-chat-1"
