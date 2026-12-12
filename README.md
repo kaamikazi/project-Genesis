@@ -4,6 +4,8 @@
 
 GENESIS runs fully offline on a laptop. It needs no API key, GPU or cloud service; live model calls are disabled by default. Every reported number is recomputed from immutable events by an independent reducer.
 
+> **v0.6.5**: prompt 3 states the movement, reach and testing rules the engine enforces. On the same free local run, `qwen3:8b` made no movement mistakes and settled into producing (16 of 23 model actions accepted; the rejections were for lack of energy or ore). `qwen3:4b` still only walked. Neither researcher has proposed a program yet. See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md).
+>
 > **v0.6.4**: model-backed **researchers can now propose programs** through a typed schema, and the local route is fixed. Ollama's default context window had been silently cutting prompts (the v0.6.3 run is corrected); GENESIS now sets the window and refuses to act on cut prompts. The latest free local run (`qwen3:4b`, researcher plus producer, 40 ticks) had 0 parse errors and 0 fallbacks, with 9 of 16 model actions accepted. The small model plays weakly and has not yet proposed a program live. See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md).
 >
 > **v0.6.3**: a **free local route**. GENESIS now runs a model on your own machine through Ollama with the typed schema, plus a resource-aware prompt (`genesis-prompt-2`) and suspension of repairs that keep failing. A 40-tick run with `qwen3:4b` cost nothing and sent nothing anywhere: 11 requests, valid actions with parameters, 6 accepted and 2 rejected by the engine. See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md).
@@ -76,6 +78,6 @@ tests/        invariant, lifecycle, storage, reducer, optimisation, persistence 
 tools/        evidence generation per release, calibration, diagnosis, restart verification, CPU benchmark, audits
 scenarios/    sample world configurations
 config/       disabled live-run templates for Ollama and Gemini (no credentials)
-evidence/     v0.6.4/ (current: local Ollama runs 2-4), v0.6.3/ (local run 1, corrected), v0.6.2/ (live Gemini smoke summaries), v0.6.1/ (Gemini mock verification), v0.6.0/, v0.5.2/ (manifest, preflight, calibration, protocol, primary, ablation, sealed-4), v0.5.1/, v0.5.0/, v0.4.0/, v0.3.0/, superseded/v0.2.0/
+evidence/     v0.6.5/ (current: local runs 5-6, 4b vs 8b), v0.6.4/ (local runs 2-4), v0.6.3/ (local run 1, corrected), v0.6.2/ (live Gemini smoke summaries), v0.6.1/ (Gemini mock verification), v0.6.0/, v0.5.2/ (manifest, preflight, calibration, protocol, primary, ablation, sealed-4), v0.5.1/, v0.5.0/, v0.4.0/, v0.3.0/, superseded/v0.2.0/
 docs/         the documents above
 ```

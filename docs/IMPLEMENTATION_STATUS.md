@@ -1,44 +1,47 @@
-# Implementation status, v0.6.4 (2026-12-11)
+# Implementation status, v0.6.5 (2026-12-12)
 
-Engine `0.6.4` · rules `phase-world-5.2` (unchanged) · prompts `genesis-prompt-1` (default), `genesis-prompt-2` · typed schemas `genesis-gemini-wire-2`, `genesis-gemini-wire-3`, `genesis-ollama-typed-1`, `genesis-ollama-typed-2`.
+Engine `0.6.5` · rules `phase-world-5.2` (unchanged) · prompts `genesis-prompt-1` (default), `-2`, `-3` · typed schemas as in v0.6.4.
 
-- **Evidence:** [`evidence/v0.6.4/`](../evidence/v0.6.4/README.md) (three free local runs), with a [correction to v0.6.3](../evidence/v0.6.3/README.md#correction-added-in-v064)
-- **Previous status:** [v0.6.3](history/IMPLEMENTATION_STATUS-v0.6.3.md) and earlier in [history](history/)
+- **Evidence:** [`evidence/v0.6.5/`](../evidence/v0.6.5/README.md) (two free local runs: qwen3:4b and qwen3:8b)
+- **Previous status:** [v0.6.4](history/IMPLEMENTATION_STATUS-v0.6.4.md) and earlier in [history](history/)
 
 ## What changed
 
-| Change | Why |
-|---|---|
-| **Typed programs for researchers**: `genesis-ollama-typed-2` and `genesis-gemini-wire-3` include `propose_artifact` with a typed workshop-1 program (a workflow or a component, per-field value ranges, `if_lt` nesting to depth 2 via non-recursive `$defs`, about 19 KB) | Before this, a model-backed researcher could not propose anything under structured output. A sampler shows that every program the schema admits passes the engine's own validator. |
-| **Explanation cap** at 200 characters in `typed-2` (Ollama's grammar honours `maxLength`; Gemini's documented subset does not, so `wire-3` omits it) | In the v0.6.3 local run, 3 of 11 answers needed a repair for over-long explanations. |
-| **Explicitly empty `params`** for parameter-free kinds in the new schemas | In local run 3, `qwen3:4b` added `amount`/`resource` to `consume` four times: a bare object schema lets llama.cpp emit any keys. |
-| **Explicit Ollama context window** (`context_tokens` → `options.num_ctx`), and **cut-prompt detection**: an answer produced after the server dropped prompt text is recorded but becomes a labelled fallback, never a decision | Correction: in the v0.6.3 run, Ollama's default window silently cut 8 of 11 prompts to 2,050 tokens. |
-| **Launcher preflight**: a live Ollama run refuses to start when the local server is not reachable | Local run 2 ran while the server was stopped (handled correctly, but wasted). |
-| Local template: `a00` (researcher) and `a01` model-backed, typed-2, 12,288-token context, 24,000-byte prompts | Researcher prompts outgrew 16,000 bytes |
+**Prompt 3** (`genesis-prompt-3`) keeps prompt 2's resource rule and adds the world rules behind most rejections in the v0.6.4 local runs. Each is a rule the engine already enforces, stated with fields the model can see:
+- moves go exactly one tile;
+- gathering needs a site within distance 1;
+- storage, library, transfers and messages reach 2 tiles;
+- you can only test your own proposed workflow or one in your `known`;
+- `use_artifact` needs a workflow in your `known`;
+- proposals are limited by `rules.search_budget`.
 
-Released schemas (`wire-2`, `typed-1`) and prompt 1 are byte-identical to before, and every earlier config hash recomputes (tests).
+Prompts 1 and 2 are byte-identical to before. The local template now uses prompt 3.
 
-## Free local runs (qwen3:4b on the owner's laptop, seed 101, `workshop-1`, 40 ticks; nothing left the machine)
+## Free local runs on prompt 3 (owner's laptop; seed 101, `workshop-1`, a00 researcher + a01 producer, 40 ticks; nothing left the machine)
 
-| | Run 2 | Run 3 | Run 4 |
-|---|---|---|---|
-| Engine / schema | 0.6.4 · typed-2, 16 KB prompts, default context | 0.6.4 · typed-2, 12,288 context | 0.6.4 (`e97e34d`) · typed-2 with empty params fixed |
-| Outcome | Server not running: 14 × "connection refused", every decision a labelled fallback, nothing charged. The researcher's prompt also outgrew 16,000 bytes at tick 31. | 18 requests (2 repairs). 4 parse errors: `consume` with parameters. 14 proposals: 7 accepted, 7 rejected. | 16 requests, **0 parse errors, 0 repairs, 0 fallbacks**. 16 proposals: 9 accepted, 7 rejected. |
-| Prompt tokens evaluated | — | up to 9,735 (whole prompts) | up to 9,735 |
-| Median latency | — | 15.6 s | 14.9 s |
-| Reconciliation · re-execution | yes · — | yes · 14/14 | yes · 16/16 |
+| | Run 5: `qwen3:4b` | Run 6: `qwen3:8b` |
+|---|---|---|
+| Requests · format errors · repairs | 14 · 0 · 0 | 16 · 0 · 0 |
+| Model decisions | 13 proposals (all `move`) · 1 fallback | 16 proposals · 7 standing-choice executions |
+| Engine verdicts on model actions | 9 accepted, 4 rejected (all moves of more than one tile) | 16 accepted, 7 rejected (all "insufficient energy/ore for batch") |
+| What the agents did | Both only walked. a01's tick-25 request exceeded the 120 s deadline and became "outcome unknown"; by design it was never resent, and a01 used its offline policy for the rest of the run. | a01 chose standing production and kept producing; a00 moved and ran one `test_artifact`. |
+| Median / max latency | 17 s / 121 s | 49 s / 103 s (largely on CPU) |
+| Re-execution · ledger reconciled | 13/13 · yes | 23/23 · yes |
 
-**Reading it honestly.** The plumbing now works end to end with a real local model: typed parameters, empty parameters, whole prompts, labelled failures. The 4B model's play is weak. Of its 16 actions in run 4, 7 were rejected, 4 of them for moving more than one tile. The researcher tested workflows it did not hold and never proposed a program, so the typed program path is proven only offline. These runs say nothing general about model ability.
+**Reading it honestly:**
+- Prompt 3 alone did not change the 4B model's play: it still walked, sometimes illegally.
+- The 8B model made no movement mistakes and settled into a sensible producer routine. Its errors were economic (producing without enough energy or ore), which is closer to the real task.
+- Neither researcher proposed a program, so the typed program path is still proven only offline.
+- Two 40-tick runs are an engineering comparison, not a measurement of model ability.
 
 ## Verification
 
 | Check | Result |
 |---|---|
-| `python -m pytest -q` | **261 passed** on runtime commit `e97e34d` (254 earlier + 7 new in `tests/test_v064.py`) |
-| Model-layer tests (`test_v060`–`test_v064`) | all pass |
+| `python -m pytest -q` | **263 passed** on runtime commit `e7f55b0` (261 earlier + 2 new in `tests/test_v065.py`) |
 
 ## Next
 
-- Tell the model the movement rule and what it can test. Most rejections were moves of more than one tile and tests of workflows it did not hold; both rules are in the engine but not stated in the prompt (a new prompt version, offline-testable).
-- Compare `qwen3:8b` (already installed, slower) on the same run.
-- Then the local pilot study on M5c paired worlds.
+- For local runs, use longer deadlines (an "outcome unknown" is correct but costly for a local server) and `qwen3:8b`.
+- Researchers never propose. They may need the program language and their search credits made more prominent in the prompt, or a fixture-free check of whether the model can produce a typed program when asked directly.
+- Then the local pilot study.

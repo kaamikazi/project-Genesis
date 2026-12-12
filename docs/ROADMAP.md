@@ -26,12 +26,11 @@ Each milestone depends on the ones above it. Statuses: **done** (implemented and
 
 Milestone IDs were renumbered at v0.5.0 so that M5 is the release that shipped; the LLM controller moved from M5 to M6 and later items shifted by one.
 
-## Immediate next step: a clearer prompt, then the local pilot
+## Immediate next step: get a researcher to propose, then the local pilot
 
-v0.6.4 made the free local path sound: typed programs, explicit context windows, labelled failures. The latest local run is clean, but `qwen3:4b` plays weakly: 7 of 16 actions were rejected, mostly for moving more than one tile or testing workflows it does not hold. The next steps, all free and local:
-1. A prompt version that states the movement and testing rules the engine already enforces (offline-testable).
-2. The same run with `qwen3:8b` (already installed) for comparison.
-3. The pilot study: the model as one fixed condition beside the offline search policies on a few M5c paired worlds, with a fresh sealed-final commitment.
+v0.6.5's prompt 3 helped the larger local model: `qwen3:8b` made no movement mistakes and produced steadily. No model-backed researcher has yet proposed a program, although the typed program schema works offline. Next, all free and local:
+1. Find out why researchers do not propose: make the program language and search credits prominent for researchers, and check directly whether the model can write a typed program when asked.
+2. Then the pilot study with `qwen3:8b`: the model as one fixed condition beside the offline search policies on a few M5c paired worlds, with a fresh sealed-final commitment. Allow long deadlines; each 40-tick run takes about 15 minutes on this laptop.
 
 ## Separate proposal: evidence storage
 
